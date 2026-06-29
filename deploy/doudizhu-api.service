@@ -1,0 +1,14 @@
+[Unit]
+Description=Dou Dizhu API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/doudizhu-api
+Environment=DOUDIZHU_DB=/var/lib/doudizhu/doudizhu.sqlite3
+ExecStart=/opt/doudizhu-api/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 18793
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
